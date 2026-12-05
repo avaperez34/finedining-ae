@@ -129,3 +129,5 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;b
  .facts{grid-template-columns:1fr}.facts dt{padding-top:6px}.site-footer .cols{grid-template-columns:1fr}.brand img{height:38px}.searchbar button{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tray,.em{transition:none}}
 @media (min-width:641px){.tray .container{padding-right:max(0px,calc(250px - 4vw))}}
+
+.network .inf-spin{flex:none}
