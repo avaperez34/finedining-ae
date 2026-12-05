@@ -40,7 +40,24 @@
     ${rel.length?`<div class="panel related"><h3>More in ${e(v.area||v.emirate)}</h3>${rel.map(x=>`<a class="rel" href="venue.html?id=${x.id}">${e(x.name)}<small>${e(x.distinctions[0]?x.distinctions[0].label:x.categories[0])}</small></a>`).join('')}</div>`:''}
   </aside></div>`;
   document.getElementById('cmp-one').addEventListener('change',ev=>{ if(!FD.toggleCompare(v.id,ev.target.checked)) ev.target.checked=false; });
-  const ld={'@context':'https://schema.org','@type':v.categories.includes('Fine dining')||v.categories.includes('Bistro & casual gourmet')?'Restaurant':'LocalBusiness',name:v.name,address:{'@type':'PostalAddress',streetAddress:v.address||v.hotel||'',addressRegion:v.emirate,addressCountry:'AE'},url:location.href};
-  if(v.cuisine) ld.servesCuisine=v.cuisine; if(v.price) ld.priceRange=v.price; if(v.website) ld.sameAs=v.website;
-  const s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(ld); document.head.appendChild(s);
+  const pageUrl='https://finedining.ae/venue.html?id='+encodeURIComponent(v.id);
+  const cats=v.categories||[];
+  const isRestaurant=cats.includes('Fine dining')||cats.includes('Bistro & casual gourmet');
+  const ld={'@context':'https://schema.org','@type':isRestaurant?'Restaurant':'BarOrPub',name:v.name,url:pageUrl};
+  const addr={'@type':'PostalAddress',addressRegion:v.emirate,addressCountry:'AE'};
+  if(v.address) addr.streetAddress=v.address; else if(v.hotel) addr.streetAddress=v.hotel;
+  if(v.area) addr.addressLocality=v.area;
+  ld.address=addr;
+  if(v.cuisine) ld.servesCuisine=v.cuisine;
+  if(v.price) ld.priceRange=v.price;
+  if(v.website) ld.sameAs=v.website;
+  if(v.phone) ld.telephone=v.phone;
+  if(v.lat&&v.lng) ld.geo={'@type':'GeoCoordinates',latitude:v.lat,longitude:v.lng};
+  const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+    {'@type':'ListItem','position':1,name:'Home',item:'https://finedining.ae/'},
+    {'@type':'ListItem','position':2,name:v.emirate,item:'https://finedining.ae/index.html?emirate='+encodeURIComponent(v.emirate)+'#directory'},
+    {'@type':'ListItem','position':3,name:v.name,item:pageUrl}
+  ]};
+  function addLd(obj){ const s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(obj); document.head.appendChild(s); }
+  addLd(ld); addLd(crumbs);
 })();
