@@ -1,9 +1,9 @@
 (async function(){
   const {venues} = await FD.load();
-  const id=new URLSearchParams(location.search).get('id');
+  const id=(window.__DETAIL_ID__||new URLSearchParams(location.search).get('id')||(location.pathname.match(/\/venue\/([^\/]+)\.html$/)||[])[1]);
   const v=venues.find(x=>x.id===id);
   const root=document.getElementById('venue'); const e=FD.esc;
-  if(!v){ root.innerHTML='<section class="block"><div class="container"><h1>Venue not found</h1><p><a href="index.html#directory">Back to the guide</a></p></div></section>'; return; }
+  if(!v){ root.innerHTML='<section class="block"><div class="container"><h1>Venue not found</h1><p><a href="'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'index.html#directory">Back to the guide</a></p></div></section>'; return; }
   document.title=`${v.name}, ${v.emirate} | FineDining.ae`;
   const desc=`${v.name} in ${[v.area,v.emirate].filter(Boolean).join(', ')}: ${v.distinctions.map(d=>d.label).join('; ')||v.categories.join(', ')}. Details and sources on FineDining.ae.`;
   document.querySelector('meta[name=description]').setAttribute('content',desc);
@@ -22,7 +22,7 @@
   const rel=venues.filter(x=>x.id!==v.id && x.emirate===v.emirate && (v.area? x.area===v.area : true)).slice(0,6);
   const inCmp=FD.compareList().includes(v.id);
   root.innerHTML=`<section class="vhero"><div class="art-bg">${FD.art(v,1200,360)}</div><div class="container">
-    <div class="crumbs"><a href="index.html#directory">The guide</a> / <a href="index.html?emirate=${encodeURIComponent(v.emirate)}#directory">${e(v.emirate)}</a>${v.area?` / ${e(v.area)}`:''}</div>
+    <div class="crumbs"><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html#directory">The guide</a> / <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html?emirate=${encodeURIComponent(v.emirate)}#directory">${e(v.emirate)}</a>${v.area?` / ${e(v.area)}`:''}</div>
     <h1>${e(v.name)}</h1><div class="vmeta">${[v.hotel,v.area&&v.area!==v.hotel?v.area:'',v.emirate].filter(Boolean).map(x=>`<span>${e(x)}</span>`).join('')}${v.cuisine?`<span>${e(v.cuisine)}</span>`:''}${v.price?`<span>${e(v.price)}</span>`:''}</div>
     <div class="badges">${FD.badges(v,6)}</div></div></section>
   <div class="container vlayout"><div>
@@ -37,10 +37,10 @@
       ${v.website?`<a class="btn" href="${e(v.website)}" rel="noopener" target="_blank">Visit the official website</a>`:''}
       <a class="btn light" href="${e(maps)}" rel="noopener" target="_blank">Open in Google Maps</a>
       <label class="cmp-toggle" style="justify-content:center;margin-top:14px"><input type="checkbox" id="cmp-one" ${inCmp?'checked':''}> Add to compare</label></div>
-    ${rel.length?`<div class="panel related"><h3>More in ${e(v.area||v.emirate)}</h3>${rel.map(x=>`<a class="rel" href="venue.html?id=${x.id}">${e(x.name)}<small>${e(x.distinctions[0]?x.distinctions[0].label:x.categories[0])}</small></a>`).join('')}</div>`:''}
+    ${rel.length?`<div class="panel related"><h3>More in ${e(v.area||v.emirate)}</h3>${rel.map(x=>`<a class="rel" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${x.id}.html">${e(x.name)}<small>${e(x.distinctions[0]?x.distinctions[0].label:x.categories[0])}</small></a>`).join('')}</div>`:''}
   </aside></div>`;
   document.getElementById('cmp-one').addEventListener('change',ev=>{ if(!FD.toggleCompare(v.id,ev.target.checked)) ev.target.checked=false; });
-  const pageUrl='https://finedining.ae/venue.html?id='+encodeURIComponent(v.id);
+  const pageUrl='https://finedining.ae'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'venue/'+encodeURIComponent(v.id)+'.html';
   const cats=v.categories||[];
   const isRestaurant=cats.includes('Fine dining')||cats.includes('Bistro & casual gourmet');
   const ld={'@context':'https://schema.org','@type':isRestaurant?'Restaurant':'BarOrPub',name:v.name,url:pageUrl};
@@ -58,6 +58,6 @@
     {'@type':'ListItem','position':2,name:v.emirate,item:'https://finedining.ae/index.html?emirate='+encodeURIComponent(v.emirate)+'#directory'},
     {'@type':'ListItem','position':3,name:v.name,item:pageUrl}
   ]};
-  function addLd(obj){ const s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(obj); document.head.appendChild(s); }
+  function addLd(obj){ if(document.querySelector('script[data-static-ld]')) return; const s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(obj); document.head.appendChild(s); }
   addLd(ld); addLd(crumbs);
 })();

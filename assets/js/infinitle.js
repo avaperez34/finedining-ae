@@ -185,7 +185,7 @@ function answer(raw,D){
   var n=pool.length, html=intHtml(chips)+'<p>I found <b>'+n+'</b> venue'+(n>1?'s':'')+' in the guide'+(n>5?'. Here are the 5 most recognised:':':')+'</p>';
   pool.slice(0,5).forEach(function(v){ var d=v.distinctions[0]; var bits=[[v.hotel,v.area,v.emirate].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,2).join(', '), d?d.label:v.categories[0], v.cuisine, v.price];
     if(v.status!=='Open') bits.push('temporarily closed');
-    html+='<a class="inf-res" href="venue.html?id='+encodeURIComponent(v.id)+'"><b>'+esc(v.name)+'</b><span>'+esc(bits.filter(Boolean).join(' \u00b7 '))+'</span></a>'; });
+    html+='<a class="inf-res" href="'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'venue/'+encodeURIComponent(v.id)+'.html"><b>'+esc(v.name)+'</b><span>'+esc(bits.filter(Boolean).join(' \u00b7 '))+'</span></a>'; });
   var link=seeAll(f,used); if(link) html+='<a class="inf-all" href="'+esc(link)+'">See all '+n+' in the guide &rarr;</a>';
   var notes=[]; if(f.lic) notes.push('\u201cLicensed\u201d is shown only where a venue or guide states it; alcohol is served to guests 21+ in licensed venues only.');
   if(f.cig) notes.push('Cigars are listed only where a source says so.');

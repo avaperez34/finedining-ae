@@ -5,7 +5,7 @@
     if(!items.length){ box.innerHTML='<div class="empty" style="margin-top:24px">No venues selected yet. Tick &ldquo;Compare&rdquo; on up to four venues in <a href="index.html#directory">the guide</a>.</div>'; return; }
     const ns='<span class="np">Not stated</span>';
     const row=(label,f)=>`<tr><th>${label}</th>${items.map(v=>`<td>${f(v)||ns}</td>`).join('')}</tr>`;
-    box.innerHTML=`<div class="cmp-wrap" style="margin-top:24px"><table class="cmp"><thead><tr><th style="background:var(--ink)"></th>${items.map(v=>`<td><a href="venue.html?id=${v.id}">${e(v.name)}</a><div style="font-size:13px;color:#BFB5A5">${e(v.emirate)}</div><button class="rm" type="button" data-rm="${v.id}">Remove</button></td>`).join('')}</tr></thead><tbody>
+    box.innerHTML=`<div class="cmp-wrap" style="margin-top:24px"><table class="cmp"><thead><tr><th style="background:var(--ink)"></th>${items.map(v=>`<td><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html">${e(v.name)}</a><div style="font-size:13px;color:#BFB5A5">${e(v.emirate)}</div><button class="rm" type="button" data-rm="${v.id}">Remove</button></td>`).join('')}</tr></thead><tbody>
       ${row('Distinctions',v=>v.distinctions.map(d=>e(d.label)).join('<br>'))}
       ${row('Category',v=>e(v.categories.join(', ')))}
       ${row('Cuisine',v=>e(v.cuisine))}

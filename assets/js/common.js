@@ -6,7 +6,7 @@ const FD = (() => {
   const DIST = [['star3','Three MICHELIN Stars'],['star2','Two MICHELIN Stars'],['star1','One MICHELIN Star'],['starred','Any MICHELIN Star'],['bib','MICHELIN Bib Gourmand'],['michelin','In the MICHELIN Guide'],['fifty','MENA\u2019s 50 Best Restaurants'],['bars','The 50 Best Bars'],['gm','Gault&Millau toque'],['gm3','Gault&Millau 3+ toques']];
   async function load(){
     if(cache) return cache;
-    const r = await fetch('data/venues.json',{cache:'no-cache'});
+    const r = await fetch('/data/venues.json',{cache:'no-cache'});
     cache = await r.json();
     return cache;
   }
@@ -54,13 +54,13 @@ const FD = (() => {
     const inCmp=compareList().includes(v.id);
     const cats=v.categories.filter(c=>c!=='Fine dining'||v.categories.length===1);
     return `<article class="card">
-      <a class="art" href="venue.html?id=${v.id}" aria-label="${esc(v.name)}">${art(v)}<span class="em-tag">${esc(v.emirate)}</span>${v.price?`<span class="price" title="Price level per the MICHELIN Guide">${esc(v.price)}</span>`:''}</a>
-      <div class="body"><h3><a href="venue.html?id=${v.id}">${esc(v.name)}</a></h3>
+      <a class="art" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html" aria-label="${esc(v.name)}">${art(v)}<span class="em-tag">${esc(v.emirate)}</span>${v.price?`<span class="price" title="Price level per the MICHELIN Guide">${esc(v.price)}</span>`:''}</a>
+      <div class="body"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html">${esc(v.name)}</a></h3>
       <div class="loc">${esc(locText(v))||'<span class="np">Location in sources</span>'}</div>
       ${v.cuisine?`<div class="cu">${esc(v.cuisine)}</div>`:''}
       <div class="badges">${badges(v,3)}</div>
       <div class="tags">${cats.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${v.cigar?'<span class="tag">Cigars</span>':''}${v.status!=='Open'?'<span class="tag" style="color:#9A5B1E">Temporarily closed</span>':''}</div></div>
-      <div class="foot"><label class="cmp-toggle"><input type="checkbox" data-cmp="${v.id}" ${inCmp?'checked':''}> Compare</label><a class="more" href="venue.html?id=${v.id}">Details \u2192</a></div>
+      <div class="foot"><label class="cmp-toggle"><input type="checkbox" data-cmp="${v.id}" ${inCmp?'checked':''}> Compare</label><a class="more" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html">Details \u2192</a></div>
     </article>`;
   }
   function compareList(){ try{return JSON.parse(localStorage.getItem('fd-compare')||'[]')}catch(e){return []} }
