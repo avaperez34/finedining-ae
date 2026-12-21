@@ -10,7 +10,7 @@ const FD = (() => {
     cache = await r.json();
     return cache;
   }
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
   const stars = v => { const d=v.distinctions.find(x=>x.type==='MICHELIN'); return d? ({'Three MICHELIN Stars':3,'Two MICHELIN Stars':2,'One MICHELIN Star':1}[d.label]||0) : 0; };
   const has = (v,t) => v.distinctions.some(d=>d.type===t);
   const toques = v => { const d=v.distinctions.find(x=>x.type==='GM'); return d? d.toques : 0; };
@@ -27,9 +27,9 @@ const FD = (() => {
     if(has(v,'BIB')) out.push('<span class="bd bib" title="MICHELIN Guide 2026">Bib Gourmand</span>');
     const r=rank50(v); if(r) out.push(`<span class="bd fifty" title="MENA's 50 Best Restaurants 2026">MENA 50 Best No.${r}</span>`);
     const b=v.distinctions.find(x=>x.type==='50BARS'); if(b) out.push(`<span class="bd fifty" title="The 50 Best Bars 2026">${b.rank?'50 Best Bars No.'+b.rank:'50 Best Bars award'}</span>`);
-    const t=toques(v); if(t) out.push(`<span class="bd gm" title="Gault&amp;Millau UAE 2026">${t} toque${t>1?'s':''} G&amp;M</span>`);
+    const t=toques(v); if(t) out.push(`<span class="bd gm" title="Gault&Millau UAE 2026">${t} toque${t>1?'s':''} G&M</span>`);
     if(!s && !has(v,'BIB') && has(v,'SELECTED')) out.push('<span class="bd" title="MICHELIN Guide 2026">MICHELIN Guide</span>');
-    if(has(v,'GM_SEL')) out.push('<span class="bd gm">G&amp;M selected</span>');
+    if(has(v,'GM_SEL')) out.push('<span class="bd gm">G&M selected</span>');
     if(has(v,'PRESS') && out.length<2) out.push('<span class="bd">Time Out 2026 pick</span>');
     return out.slice(0,max).join('');
   }
@@ -76,7 +76,7 @@ const FD = (() => {
   document.addEventListener('DOMContentLoaded', menu);
   return {load,esc,stars,has,toques,rank50,distMatch,badges,priceText,art,card,locText,compareList,setCompare,toggleCompare,updateNavCount,EMIRATES,CATS,DIST};
 })();
-(function(){var s=document.createElement('script');s.src='assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
 /* inf-legal-nav */
 (function(){
   function mount(){
