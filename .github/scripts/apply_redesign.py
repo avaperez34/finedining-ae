@@ -274,12 +274,13 @@ KW_PHOTOS = [
 
 def pick_photo(domain, text, used):
     pool = SITE_POOLS.get(domain) or SITE_POOLS["dubaiguidelines.com"]
+    pool_set = set(pool)
     low = (text or "").lower()
-    # 1. Try keyword match preferring unused slugs
+    # 1. Try keyword match strictly within this site's curated pool
     for kws, slugs in KW_PHOTOS:
         if any(k in low for k in kws):
             for sl in slugs:
-                if sl not in used:
+                if sl in pool_set and sl not in used:
                     used.add(sl)
                     return sl
     # 2. Next unused slug in the site's own curated pool
@@ -641,7 +642,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     cat_tiles = []
     for i, c in enumerate(cats):
         cls = f"c{i % 4 + 1}"
-        slug = pick_photo(domain, c["title"] + " " + c["blurb"] + " " + c["href"], used_photos)
+        slug = pick_photo(domain, c["title"] + " " + c["tag"], used_photos)
         tag_html = f'<span class="tag">{E(c["count"])}</span>' if c["count"] else (f'<span class="tag">{E(c["tag"])}</span>' if c["tag"] else "")
         blurb_html = f"<p>{E(c['blurb'])}</p>" if c["blurb"] else ""
         alt_txt = f"{c['title']} — {domain}"
@@ -654,7 +655,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     feat_tiles = []
     for i, c in enumerate(feats):
         cls = f"c{i % 4 + 1}"
-        slug = pick_photo(domain, c["title"] + " " + c["blurb"] + " " + c["tag"] + " " + c["href"], used_photos)
+        slug = pick_photo(domain, c["title"] + " " + c["tag"], used_photos)
         tag_html = f'<span class="tag">{E(c["tag"])}</span>' if c["tag"] else ""
         blurb_html = f"<p>{E(c['blurb'])}</p>" if c["blurb"] else ""
         alt_txt = f"{c['title']} — {domain}"
