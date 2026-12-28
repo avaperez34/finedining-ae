@@ -57,6 +57,7 @@ const FD = (() => {
       <a class="art" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html" aria-label="${esc(v.name)}">${art(v)}<span class="em-tag">${esc(v.emirate)}</span>${v.price?`<span class="price" title="Price level per the MICHELIN Guide">${esc(v.price)}</span>`:''}</a>
       <div class="body"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${v.id}.html">${esc(v.name)}</a></h3>
       <div class="loc">${esc(locText(v))||'<span class="np">Location in sources</span>'}</div>
+      <div class="entity-link">${v.website&&!/instagram\.com|facebook\.com/.test(v.website)?`<a href="${esc(v.website)}" target="_blank" rel="noopener">Official website ↗</a>`:v.website?`<span class="np">No verified website</span> · <a href="${esc(v.website)}" target="_blank" rel="noopener">Official ${/instagram\.com/.test(v.website)?'Instagram':'Facebook'} ↗</a>`:'<span class="np">No verified website</span>'}</div>
       ${v.cuisine?`<div class="cu">${esc(v.cuisine)}</div>`:''}
       <div class="badges">${badges(v,3)}</div>
       <div class="tags">${cats.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${v.cigar?'<span class="tag">Cigars</span>':''}${v.status!=='Open'?'<span class="tag" style="color:#9A5B1E">Temporarily closed</span>':''}</div></div>
