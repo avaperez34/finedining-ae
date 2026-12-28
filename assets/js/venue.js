@@ -17,7 +17,8 @@
     ['Price level',v.price?`${e(FD.priceText(v))}${src(v.price_src)}`:ns],['Licensed',lic],['Cigars',cig],['Dress code',v.dress?`${e(v.dress)}${src(v.dress_src)}`:ns]];
   if(v.membership) rows.push(['Membership',e(v.membership)]);
   if(v.phone) rows.push(['Phone',`<a href="tel:${e(v.phone.replace(/\s/g,''))}">${e(v.phone)}</a>`]);
-  rows.push(['Website',v.website?link(v.website,host(v.website)):ns]);
+  const socialNet=v.website&&/instagram\.com/.test(v.website)?'Instagram':v.website&&/facebook\.com/.test(v.website)?'Facebook':'';
+  rows.push(['Official website',v.website&&!socialNet?link(v.website,host(v.website)+' ↗'):v.website?`<span class="np">No verified website</span> · ${link(v.website,'Official '+socialNet+' ↗')}`:'<span class="np">No verified website</span>']);
   const maps = v.lat ? `https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([v.name,v.hotel,v.emirate,'UAE'].filter(Boolean).join(' '))}`;
   const rel=venues.filter(x=>x.id!==v.id && x.emirate===v.emirate && (v.area? x.area===v.area : true)).slice(0,6);
   const inCmp=FD.compareList().includes(v.id);
@@ -31,10 +32,10 @@
     <div class="panel"><h2>At a glance</h2><dl class="facts">${rows.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl></div>
     <div class="panel"><h2>Distinctions</h2>${v.distinctions.length?`<ul class="dist-list">${v.distinctions.map(d=>`<li><span>${e(d.label)}${d.year?' \u00b7 '+d.year:''}</span>${link(d.source,'Source')}</li>`).join('')}</ul>`:'<p class="np">Recommended by the publication(s) listed under sources; no formal award recorded.</p>'}</div>
     <div class="panel"><h2>Sources</h2><ol class="src-list">${v.sources.map(u=>`<li>${link(u,host(u)+' \u2014 '+u.replace(/^https?:\/\/[^/]+/,'').slice(0,70))}</li>`).join('')}</ol>
-    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Details are shown as published by these sources and may change. Please confirm hours, dress code and reservations with the venue. Alcohol is served only in licensed venues to guests aged 21+.</p></div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Links checked 2026-12-28. Details are shown as published by these sources and may change. Please confirm hours, dress code and reservations with the venue. Alcohol is served only in licensed venues to guests aged 21+.</p></div>
   </div><aside class="side">
     <div class="panel"><h3 style="margin-bottom:6px">Plan your visit</h3>
-      ${v.website?`<a class="btn" href="${e(v.website)}" rel="noopener" target="_blank">Visit the official website</a>`:''}
+      ${v.website?`<a class="btn" href="${e(v.website)}" rel="noopener" target="_blank">${socialNet?'Official '+socialNet+' ↗':'Visit the official website'}</a>`:''}
       <a class="btn light" href="${e(maps)}" rel="noopener" target="_blank">Open in Google Maps</a>
       <label class="cmp-toggle" style="justify-content:center;margin-top:14px"><input type="checkbox" id="cmp-one" ${inCmp?'checked':''}> Add to compare</label></div>
     ${rel.length?`<div class="panel related"><h3>More in ${e(v.area||v.emirate)}</h3>${rel.map(x=>`<a class="rel" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}venue/${x.id}.html">${e(x.name)}<small>${e(x.distinctions[0]?x.distinctions[0].label:x.categories[0])}</small></a>`).join('')}</div>`:''}
@@ -50,7 +51,7 @@
   ld.address=addr;
   if(v.cuisine) ld.servesCuisine=v.cuisine;
   if(v.price) ld.priceRange=v.price;
-  if(v.website) ld.sameAs=v.website;
+  if(v.website && !socialNet) ld.sameAs=v.website;
   if(v.phone) ld.telephone=v.phone;
   if(v.lat&&v.lng) ld.geo={'@type':'GeoCoordinates',latitude:v.lat,longitude:v.lng};
   const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
