@@ -114,10 +114,10 @@ def apply_seo_indexing(root, domain=None):
             f"<title>{t[2]} | {domain}</title>"
             '<meta name="robots" content="noindex,follow">'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
-            "<style>body{margin:0;background:#fff;color:#172033;font-family:system-ui,sans-serif}"
+            "<style>body{margin:0;background:#000;color:#f5f5f7;font-family:system-ui,sans-serif}"
             "main{max-width:720px;margin:80px auto;padding:32px 20px}"
-            "section{border:1px solid #e2e8f0;border-top:4px solid #1F4E8C;padding:32px}"
-            "a{color:#1F4E8C}</style></head><body><main><section>"
+            "section{border:1px solid #2c2c30;border-top:4px solid #c0c0c8;padding:32px}"
+            "a{color:#e8e8ec}</style></head><body><main><section>"
             f"<p>{domain}</p><h1>{t[2]}</h1><p>{t[3]}</p>"
             f'<p><a href="/">{t[4].format(d=domain)}</a></p>'
             "</section></main></body></html>\n"
