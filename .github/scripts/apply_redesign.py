@@ -654,6 +654,7 @@ NETWORK = [
     ("ai1.ae", "UAE AI index", "مؤشر الذكاء الاصطناعي"),
     ("arabcamelracing.com", "Camel racing", "سباقات الهجن"),
     ("middleeastagent.com", "Middle East country guides", "أدلة دول الشرق الأوسط"),
+    ("westasia.ai", "West Asia country guides", "أدلة دول غرب آسيا"),
 ]
 
 SITES = {
@@ -1332,7 +1333,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         if dom == domain:
             net_items.append(f'<li><span aria-current="page" dir="ltr">{dom_html(dom)}</span></li>')
         else:
-            url = f"https://{dom}/" + (f"{lang}/" if lang != "en" else "")
+            url = f"https://{dom}/" + (f"{lang}/" if lang != "en" and dom != "westasia.ai" else "")
             net_items.append(f'<li><a href="{url}" dir="ltr">{dom_html(dom)}</a></li>')
     desc = cfg.get(lang) or NET_SUBTITLES.get(lang, {}).get(domain) or cfg["en"]
     pc_label = t.get("pc_label", "مصادر الصور" if lang == "ar" else "Photo credits")
@@ -1369,7 +1370,7 @@ def build_network_section(domain, lang):
         hub = " hub" if dom == "infinitle.com" else ""
         c = f"c{k % 4 + 1}"
         k += 1
-        url = f"https://{dom}/" + (f"{lang}/" if lang != "en" else "")
+        url = f"https://{dom}/" + (f"{lang}/" if lang != "en" and dom != "westasia.ai" else "")
         nslug = NET_SITE_PHOTO.get(dom, "dxb-u03")
         lis.append(f'<li><a class="net-tile has-img {c}{hub}" href="{url}"><span class="net-media"><img src="{TILE_BASE}{nslug}.webp" alt="{E(dom + " — " + label)}" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">{dom_html(dom)}</b><small>{E(label)}</small></span></a></li>')
     return (
